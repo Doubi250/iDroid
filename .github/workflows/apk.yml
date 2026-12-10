@@ -9,7 +9,7 @@ name: APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'test/adreno19']
     tags: ['v*']
     paths-ignore: ['site/**', '**/*.md', '.github/workflows/site.yml']
   pull_request:
@@ -73,7 +73,7 @@ jobs:
 
       - name: Signing key
         env:
-          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE: ${{ secrets.ADRENO19_KEYSTORE }}
         run: |
           mkdir -p build
           if [ -n "$KEYSTORE" ]; then

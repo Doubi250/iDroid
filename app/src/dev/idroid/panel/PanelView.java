@@ -248,7 +248,9 @@ final class PanelView extends SurfaceView implements SurfaceHolder.Callback, Pan
         c.drawColor(Color.BLACK);
         float unit = screen.width() * SPLASH_WIDTH / BootAnimation.WIDTH;
         float cy = screen.centerY() - (BootAnimation.TOP + BootAnimation.BOTTOM) / 2 * unit;
-        animation.draw(c, screen.centerX(), cy, unit, t);
+        textPaint.setTextSize(screen.width() * 0.06f);
+        textPaint.setAlpha(255);
+        c.drawText("Adreno 19 Test", screen.centerX(), cy, textPaint);
         float told = Math.max(0, Math.min(1, (t - BootAnimation.INTRO + 0.6f) / 0.6f));
         if (told > 0) {
             float y = cy + BootAnimation.BOTTOM * unit + screen.width() * 0.14f;
